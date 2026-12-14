@@ -1,0 +1,4 @@
+candidate,reference,mean_ap_change,fold_wins,fold_count,repeat_1_mean_ap_change,repeat_2_mean_ap_change
+logistic_regression/selected,logistic_regression/all,0.027567898548003743,6,8,0.03980773021734879,0.015328066878658696
+xgboost/missing_patterns,xgboost/all,-0.005394746959613334,3,8,0.0020698533722865314,-0.0128593472915132
+lightgbm/missing_patterns,lightgbm/all,0.00017665898976386776,3,8,0.005774076659598129,-0.005420758680070394

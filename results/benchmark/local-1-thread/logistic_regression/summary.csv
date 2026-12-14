@@ -1,0 +1,4 @@
+model,device,environment,batch_rows,median_batch_ms,p95_batch_ms,median_ms_per_row,rows_per_second_at_median,gpu_peak_allocated_mib,gpu_peak_reserved_mib,rss_start_mib,rss_peak_sampled_mib,full_test_ap
+logistic_regression,cpu,local-1-thread,1,3.73355,7.833424999999998,3.73355,267.8415984786597,,,147.3125,147.3359375,
+logistic_regression,cpu,local-1-thread,32,6.13245,7.967785,0.1916390625,5218.142830353284,,,147.38671875,147.44921875,
+logistic_regression,cpu,local-1-thread,314,11.14,13.898765000000001,0.03547770700636943,28186.714542190304,,,147.4296875,151.65234375,0.16758206477786924

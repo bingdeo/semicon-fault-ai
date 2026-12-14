@@ -80,3 +80,20 @@ class SensorSelector(TransformerMixin, BaseEstimator):
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
         check_is_fitted(self, "selected_columns_")
         return X.loc[:, self.selected_columns_].copy()
+
+
+class MissingSensorPatterns(TransformerMixin, BaseEstimator):
+    """Append learned missingness flags and a per-row missing-sensor count."""
+
+    def fit(self, X: pd.DataFrame, y: Any = None) -> "MissingSensorPatterns":
+        self.sensor_columns_ = X.columns.tolist()
+        self.flag_columns_ = X.columns[X.isna().any()].tolist()
+        return self
+
+    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+        check_is_fitted(self, "sensor_columns_")
+        sensors = X.loc[:, self.sensor_columns_]
+        missing = sensors.isna()
+        indicators = missing.loc[:, self.flag_columns_].astype(np.uint8).add_prefix("missing__")
+        indicators["missing_sensor_count"] = missing.sum(axis=1)
+        return pd.concat([sensors, indicators], axis=1, verify_integrity=True)

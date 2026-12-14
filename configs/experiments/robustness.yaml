@@ -1,0 +1,28 @@
+base_config: configs/base.yaml
+
+experiment:
+  id: A-E2-A-E3
+  split_id: secom_stratified_seed42_v1
+  split_file: data/splits/secom_stratified_seed42_v1.csv
+
+features:
+  max_missing_fraction: 0.95
+  drop_constant: true
+  imputation_strategy: median
+  add_missing_indicators: true
+
+selection:
+  recall_fixed_precision: 0.50
+
+tabpfn:
+  version: v3.5-fast
+  device: cuda
+  n_estimators: 4
+
+robustness:
+  seeds: [42, 73, 110, 182, 271]
+  train_fractions: [0.20, 0.50, 1.00]
+  min_train_failures: 5
+  extra_missing_fractions: [0.05, 0.15, 0.30]
+  noise_std_multipliers: [0.05, 0.10]
+  alert_budget: 26

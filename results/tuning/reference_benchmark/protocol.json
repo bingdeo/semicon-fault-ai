@@ -1,0 +1,35 @@
+{
+  "split_id": "secom_stratified_seed42_v1",
+  "sources": {
+    "anova_200": "https://github.com/Spalding13/secom-fault-detection#6-final-results",
+    "correlation_mi_50": "https://github.com/joshleh/secom-fault-detection/blob/main/src/train.py"
+  },
+  "scikit_learn_version": "1.7.2",
+  "thresholds": {
+    "all": 0.15331250093679133,
+    "anova_200": 0.2015125634783502,
+    "correlation_mi_50": 0.1779558300130949
+  },
+  "model_parameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "alert_budget": 26
+}

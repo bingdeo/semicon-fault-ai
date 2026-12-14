@@ -44,6 +44,10 @@ results/*
 !results/figures/.gitkeep
 !results/tuning/
 !results/tuning/*.csv
+!results/robustness/
+!results/benchmark/
+!results/benchmark/
+!results/robustness/
 !results/models/
 results/models/*
 !results/models/*.json
@@ -53,6 +57,7 @@ checkpoints/
 /models/
 .cache/
 *.ckpt
+*.safetensors
 *.pt
 *.pth
 *.onnx

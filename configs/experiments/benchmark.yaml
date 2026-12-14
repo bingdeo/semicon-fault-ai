@@ -1,0 +1,21 @@
+base_config: configs/base.yaml
+
+experiment:
+  id: A-E4
+  split_id: secom_stratified_seed42_v1
+  split_file: data/splits/secom_stratified_seed42_v1.csv
+
+features:
+  max_missing_fraction: 0.95
+  drop_constant: true
+  imputation_strategy: median
+  add_missing_indicators: true
+
+tabpfn:
+  version: v3.5-fast
+  device: cuda
+  n_estimators: 4
+
+benchmark:
+  batch_sizes: [1, 32, 314]
+  memory_sample_seconds: 0.005
