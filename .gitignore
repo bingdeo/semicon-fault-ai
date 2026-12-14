@@ -66,6 +66,5 @@ checkpoints/
 *.log
 
 # Local documentation (do not push yet)
-README.md
 reports/
 *.pdf
