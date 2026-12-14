@@ -1,0 +1,10 @@
+model,inspection_rate,inspected,failures_found,false_alarms,random_expected_failures,random_lower_95,random_upper_95
+logistic_regression,0.05,30,1,29,1.3397129186602872,0,4
+logistic_regression,0.1,63,2,61,2.8133971291866033,0,6
+logistic_regression,0.2,126,6,120,5.626794258373206,2,10
+tabpfn,0.05,30,3,27,1.3397129186602872,0,4
+tabpfn,0.1,63,4,59,2.8133971291866033,0,6
+tabpfn,0.2,126,7,119,5.626794258373206,2,10
+xgboost,0.05,30,1,29,1.3397129186602872,0,4
+xgboost,0.1,63,2,61,2.8133971291866033,0,6
+xgboost,0.2,126,7,119,5.626794258373206,2,10

@@ -1,0 +1,59 @@
+[
+  {
+    "window": 1,
+    "parameters": {
+      "model__C": 1.0,
+      "model__class_weight": null,
+      "model__max_iter": 3000,
+      "model__penalty": "l2",
+      "model__solver": "liblinear"
+    },
+    "thresholds": {
+      "fpr_cap": 0.9998885184577998,
+      "cost_5": 0.9998885184577998,
+      "cost_20": 0.00016052774518148237
+    },
+    "calibration": [
+      0.06987976844378077,
+      -2.535257878825524
+    ],
+    "calibration_failures": 7
+  },
+  {
+    "window": 2,
+    "parameters": {
+      "model__C": 0.01,
+      "model__class_weight": "balanced",
+      "model__max_iter": 3000,
+      "model__penalty": "l1",
+      "model__solver": "liblinear"
+    },
+    "thresholds": {
+      "fpr_cap": 2.0,
+      "cost_5": 2.0,
+      "cost_20": 2.0
+    },
+    "calibration": null,
+    "calibration_failures": 2
+  },
+  {
+    "window": 3,
+    "parameters": {
+      "model__C": 0.01,
+      "model__class_weight": "balanced",
+      "model__max_iter": 3000,
+      "model__penalty": "l1",
+      "model__solver": "liblinear"
+    },
+    "thresholds": {
+      "fpr_cap": 0.49502115385822776,
+      "cost_5": 0.5160228318892662,
+      "cost_20": 0.4320840446654938
+    },
+    "calibration": [
+      0.9410655418032944,
+      -2.0451375735496318
+    ],
+    "calibration_failures": 12
+  }
+]

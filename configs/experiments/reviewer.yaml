@@ -40,3 +40,17 @@ review:
   xgboost_grid:
     n_estimators: [120, 240]
     scale_pos_weight: [1.0, 4.0]
+
+extension:
+  first_test_fraction: 0.60
+  validation_fraction: 0.15
+  test_windows: 3
+  inspection_rates: [0.05, 0.10, 0.20]
+  validation_fpr_cap: 0.10
+  missed_failure_costs: [5, 20]
+  calibration_min_failures: 5
+  stress_seeds: [42, 110, 271]
+  stress_sensor_fraction: 0.10
+  outage_block_fraction: 0.25
+  drift_std: 0.25
+  latency_sessions: 3

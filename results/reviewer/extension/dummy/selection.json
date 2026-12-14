@@ -1,0 +1,41 @@
+[
+  {
+    "window": 1,
+    "parameters": {},
+    "thresholds": {
+      "fpr_cap": 2.0,
+      "cost_5": 2.0,
+      "cost_20": 0.09361702127659574
+    },
+    "calibration": [
+      0.9999932175103935,
+      -0.4843409012120141
+    ],
+    "calibration_failures": 7
+  },
+  {
+    "window": 2,
+    "parameters": {},
+    "thresholds": {
+      "fpr_cap": 2.0,
+      "cost_5": 2.0,
+      "cost_20": 2.0
+    },
+    "calibration": null,
+    "calibration_failures": 2
+  },
+  {
+    "window": 3,
+    "parameters": {},
+    "thresholds": {
+      "fpr_cap": 2.0,
+      "cost_5": 2.0,
+      "cost_20": 0.06945681211041853
+    },
+    "calibration": [
+      0.9999981661799846,
+      0.4260048820950189
+    ],
+    "calibration_failures": 12
+  }
+]

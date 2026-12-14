@@ -1,0 +1,56 @@
+[
+  {
+    "window": 1,
+    "parameters": {
+      "version": "v3.5-fast",
+      "device": "cuda",
+      "n_estimators": 4
+    },
+    "thresholds": {
+      "fpr_cap": 0.17675679922103882,
+      "cost_5": 0.17675679922103882,
+      "cost_20": 0.05821292847394943
+    },
+    "calibration": [
+      1.1598339797556168,
+      0.0939094406247084
+    ],
+    "calibration_failures": 7,
+    "checkpoint_sha256": "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550"
+  },
+  {
+    "window": 2,
+    "parameters": {
+      "version": "v3.5-fast",
+      "device": "cuda",
+      "n_estimators": 4
+    },
+    "thresholds": {
+      "fpr_cap": 2.0,
+      "cost_5": 2.0,
+      "cost_20": 0.03648706525564194
+    },
+    "calibration": null,
+    "calibration_failures": 2,
+    "checkpoint_sha256": "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550"
+  },
+  {
+    "window": 3,
+    "parameters": {
+      "version": "v3.5-fast",
+      "device": "cuda",
+      "n_estimators": 4
+    },
+    "thresholds": {
+      "fpr_cap": 0.04305325075984001,
+      "cost_5": 0.07526180893182755,
+      "cost_20": 0.009107662364840508
+    },
+    "calibration": [
+      0.21397299423238023,
+      -1.3088590963243105
+    ],
+    "calibration_failures": 12,
+    "checkpoint_sha256": "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550"
+  }
+]

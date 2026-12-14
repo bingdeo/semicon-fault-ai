@@ -1,0 +1,4 @@
+model,device,environment,batch_rows,median_batch_ms,p95_batch_ms,median_ms_per_row,rows_per_second_at_median,gpu_peak_allocated_mib,gpu_peak_reserved_mib,rss_start_mib,rss_peak_sampled_mib,full_test_ap
+xgboost,cpu,local,1,31.30715,53.198909999999955,31.30715,31.941585228933327,,,153.71875,153.75390625,
+xgboost,cpu,local,32,40.21195,46.330189999999995,1.2566234375,795.7833430112192,,,153.8203125,153.90234375,
+xgboost,cpu,local,314,39.2125,73.10718999999997,0.12488057324840764,8007.6506216130065,,,154.0625,155.890625,0.30461885003294686

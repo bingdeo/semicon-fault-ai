@@ -61,7 +61,7 @@ def summarize(samples: list[float], batch_rows: int) -> dict[str, float]:
     }
 
 
-def run(config: dict[str, Any], name: str, environment: str) -> pd.DataFrame:
+def run(config: dict[str, Any], name: str, environment: str, output_dir: Path | None = None) -> pd.DataFrame:
     setup = config["benchmark"]
     dataset = load_secom(config)
     split = load_locked_splits(config).set_index("row_id")
@@ -179,7 +179,7 @@ def run(config: dict[str, Any], name: str, environment: str) -> pd.DataFrame:
             measured_ap = next(row["full_test_ap"] for row in records if row["full_test_ap"] is not None)
             if len(expected) != 1 or not np.isclose(measured_ap, expected.iloc[0], atol=1e-12, rtol=0):
                 raise ValueError("Frozen XGBoost benchmark does not reproduce the original test AP.")
-    output = project_path(config["paths"]["results"]) / "benchmark" / environment / name
+    output = output_dir if output_dir is not None else project_path(config["paths"]["results"]) / "benchmark" / environment / name
     output.mkdir(parents=True, exist_ok=True)
     result = pd.DataFrame(records)
     result.to_csv(output / "summary.csv", index=False)
@@ -194,6 +194,7 @@ def main() -> None:
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--environment", choices=("local", "local-1-thread", "colab"), required=True)
     parser.add_argument("--cpu-threads", type=int)
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     config = load_config(args.config)
     if args.cpu_threads is not None:
@@ -204,7 +205,7 @@ def main() -> None:
         if args.cpu_threads not in (None, 1):
             parser.error("local-1-thread requires one CPU thread")
         config["runtime"].update(cpu_threads=1, n_jobs=1)
-    print(run(config, args.model, args.environment).to_string(index=False))
+    print(run(config, args.model, args.environment, args.output_dir).to_string(index=False))
 
 
 if __name__ == "__main__":

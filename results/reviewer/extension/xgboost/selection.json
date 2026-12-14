@@ -1,0 +1,71 @@
+[
+  {
+    "window": 1,
+    "parameters": {
+      "model__colsample_bytree": 0.7,
+      "model__learning_rate": 0.03,
+      "model__max_depth": 3,
+      "model__min_child_weight": 2,
+      "model__n_estimators": 120,
+      "model__reg_alpha": 0.1,
+      "model__reg_lambda": 10.0,
+      "model__scale_pos_weight": 1.0,
+      "model__subsample": 0.8
+    },
+    "thresholds": {
+      "fpr_cap": 0.10052361339330673,
+      "cost_5": 0.10052361339330673,
+      "cost_20": 0.04833618178963661
+    },
+    "calibration": [
+      2.3320578498156253,
+      3.5144870948568947
+    ],
+    "calibration_failures": 7
+  },
+  {
+    "window": 2,
+    "parameters": {
+      "model__colsample_bytree": 0.7,
+      "model__learning_rate": 0.03,
+      "model__max_depth": 3,
+      "model__min_child_weight": 2,
+      "model__n_estimators": 120,
+      "model__reg_alpha": 0.1,
+      "model__reg_lambda": 10.0,
+      "model__scale_pos_weight": 4.0,
+      "model__subsample": 0.8
+    },
+    "thresholds": {
+      "fpr_cap": 2.0,
+      "cost_5": 2.0,
+      "cost_20": 2.0
+    },
+    "calibration": null,
+    "calibration_failures": 2
+  },
+  {
+    "window": 3,
+    "parameters": {
+      "model__colsample_bytree": 0.7,
+      "model__learning_rate": 0.03,
+      "model__max_depth": 3,
+      "model__min_child_weight": 2,
+      "model__n_estimators": 120,
+      "model__reg_alpha": 0.1,
+      "model__reg_lambda": 10.0,
+      "model__scale_pos_weight": 4.0,
+      "model__subsample": 0.8
+    },
+    "thresholds": {
+      "fpr_cap": 0.19107380509376526,
+      "cost_5": 2.0,
+      "cost_20": 0.04326820373535156
+    },
+    "calibration": [
+      0.22710683401266427,
+      -1.6180077377418731
+    ],
+    "calibration_failures": 12
+  }
+]
