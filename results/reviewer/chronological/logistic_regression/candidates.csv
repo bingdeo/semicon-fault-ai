@@ -1,0 +1,17 @@
+params,split0_test_score,mean_test_score,rank_test_score
+"{""model__C"": 0.01, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.04777841313585957,0.04777841313585957,1
+"{""model__C"": 0.01, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.03514376996805112,0.03514376996805112,3
+"{""model__C"": 0.01, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.029703267013995296,0.029703267013995296,6
+"{""model__C"": 0.01, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.02991655947797323,0.02991655947797323,5
+"{""model__C"": 0.1, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.03687942826252902,0.03687942826252902,2
+"{""model__C"": 0.1, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.027571362919221427,0.027571362919221427,11
+"{""model__C"": 0.1, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.032169350107443484,0.032169350107443484,4
+"{""model__C"": 0.1, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.028560682116797454,0.028560682116797454,7
+"{""model__C"": 1.0, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.027583222366020406,0.027583222366020406,10
+"{""model__C"": 1.0, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.027117162778108484,0.027117162778108484,12
+"{""model__C"": 1.0, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.02764304374804638,0.02764304374804638,9
+"{""model__C"": 1.0, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.027695688576912892,0.027695688576912892,8
+"{""model__C"": 10.0, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.02641651517680247,0.02641651517680247,16
+"{""model__C"": 10.0, ""model__class_weight"": null, ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.026799783394681857,0.026799783394681857,13
+"{""model__C"": 10.0, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l1"", ""model__solver"": ""liblinear""}",0.02644635154593364,0.02644635154593364,15
+"{""model__C"": 10.0, ""model__class_weight"": ""balanced"", ""model__max_iter"": 3000, ""model__penalty"": ""l2"", ""model__solver"": ""liblinear""}",0.026784722422973403,0.026784722422973403,14

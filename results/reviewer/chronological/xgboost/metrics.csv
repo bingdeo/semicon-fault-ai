@@ -1,0 +1,2 @@
+model,validation_ap,average_precision,roc_auc,brier_score,ece_10_bins,threshold,accuracy,precision,recall,f1,recall_at_precision_50,tn,fp,fn,tp,failures_at_10,failures_at_26,failures_at_50
+xgboost,0.09283767182073152,0.070104258252258,0.537928302634185,0.05189950691819774,0.013284079036467774,0.12789209187030792,0.9394904458598726,0.0,0.0,0.0,0.0,295,2,17,0,1,1,3

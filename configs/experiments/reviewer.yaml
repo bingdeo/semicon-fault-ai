@@ -1,0 +1,42 @@
+base_config: configs/base.yaml
+
+experiment:
+  id: A-R1-chronological
+  split_id: secom_chronological_v1
+  split_file: data/splits/secom_chronological_v1.csv
+
+split:
+  strategy: chronological
+
+features:
+  max_missing_fraction: 0.95
+  drop_constant: true
+  imputation_strategy: median
+  add_missing_indicators: true
+
+selection:
+  recall_fixed_precision: 0.50
+
+tabpfn:
+  version: v3.5-fast
+  device: cuda
+  n_estimators: 4
+
+review:
+  robustness_config: configs/experiments/robustness.yaml
+  inner_folds: 3
+  inner_jobs: 4
+  bootstrap_draws: 2000
+  bootstrap_seed: 20261214
+  inspection_budgets: [10, 26, 50]
+  logistic_grid:
+    C: [0.01, 0.1, 1.0, 10.0]
+    penalty: [l1, l2]
+    class_weight: [null, balanced]
+  xgboost_tree_profiles:
+    - {max_depth: 2, min_child_weight: 0.5}
+    - {max_depth: 2, min_child_weight: 1}
+    - {max_depth: 3, min_child_weight: 2}
+  xgboost_grid:
+    n_estimators: [120, 240]
+    scale_pos_weight: [1.0, 4.0]

@@ -1,0 +1,33 @@
+{
+  "model": "dummy",
+  "split_id": "secom_chronological_v1",
+  "splits": {
+    "train": {
+      "rows": 940,
+      "pass": 864,
+      "fail": 76,
+      "fail_rate": 0.08085106382978724,
+      "timestamp_min": "2008-07-19T11:55:00",
+      "timestamp_max": "2008-09-20T05:34:00"
+    },
+    "validation": {
+      "rows": 313,
+      "pass": 302,
+      "fail": 11,
+      "fail_rate": 0.03514376996805112,
+      "timestamp_min": "2008-09-20T06:08:00",
+      "timestamp_max": "2008-10-02T19:25:00"
+    },
+    "test": {
+      "rows": 314,
+      "pass": 297,
+      "fail": 17,
+      "fail_rate": 0.054140127388535034,
+      "timestamp_min": "2008-10-02T20:54:00",
+      "timestamp_max": "2008-10-17T06:07:00"
+    }
+  },
+  "parameters": {},
+  "threshold": 0.08085106382978724,
+  "validation_ap": 0.03514376996805112
+}

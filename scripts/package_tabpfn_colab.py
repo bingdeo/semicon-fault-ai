@@ -23,6 +23,10 @@ def main() -> None:
         *[f"results/models/A-E1-baseline_{model}_seed42.json"
           for model in ("logistic_regression", "xgboost")],
     ]
+    chronological = "data/splits/secom_chronological_v1"
+    if (ROOT / f"{chronological}.csv").is_file():
+        paths.extend([f"{chronological}.csv", f"{chronological}.manifest.json",
+                      "configs/experiments/reviewer.yaml", "src/reviewer_validation.py"])
     for path in paths:
         if not (ROOT / path).is_file():
             raise FileNotFoundError(f"Missing Colab input: {path}")

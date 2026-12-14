@@ -46,8 +46,7 @@ results/*
 !results/tuning/*.csv
 !results/robustness/
 !results/benchmark/
-!results/benchmark/
-!results/robustness/
+!results/reviewer/
 !results/models/
 results/models/*
 !results/models/*.json

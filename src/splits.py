@@ -115,10 +115,56 @@ def time_order_audit(frame: pd.DataFrame) -> dict[str, Any]:
     return audit
 
 
+def chronological_split_frame(frame: pd.DataFrame, train_fraction: float,
+                              validation_fraction: float) -> pd.DataFrame:
+    """Assign contiguous time windows and keep identical timestamps in one window."""
+    timestamps = pd.to_datetime(frame["timestamp"], errors="raise")
+    if timestamps.isna().any():
+        raise ValueError("Chronological split requires a timestamp for every row.")
+    ordered = (frame.assign(_parsed_timestamp=timestamps).sort_values(["_parsed_timestamp", "row_id"], kind="stable")
+               .reset_index(drop=True))
+    timestamps = ordered.pop("_parsed_timestamp")
+    train_target = int(len(ordered) * train_fraction)
+    validation_target = train_target + int(len(ordered) * validation_fraction)
+    if not 0 < train_target < validation_target < len(ordered):
+        raise ValueError("Chronological fractions must leave rows for all three windows.")
+    cut_train = int(timestamps.searchsorted(timestamps.iloc[train_target - 1], side="right"))
+    cut_validation = int(timestamps.searchsorted(timestamps.iloc[validation_target - 1], side="right"))
+    ordered["split"] = "test"
+    ordered.loc[ordered.index[:cut_train], "split"] = "train"
+    ordered.loc[ordered.index[cut_train:cut_validation], "split"] = "validation"
+    result = ordered.sort_values("row_id").reset_index(drop=True)
+    validate_split_frame(result, expected_rows=len(frame))
+    validate_chronology(result)
+    return result
+
+
+def validate_chronology(frame: pd.DataFrame) -> None:
+    timestamps = pd.to_datetime(frame["timestamp"], errors="raise")
+    if timestamps.isna().any():
+        raise ValueError("Chronological split requires a timestamp for every row.")
+    train, validation, test = (timestamps.loc[frame["split"] == name] for name in VALID_SPLITS)
+    if not train.max() < validation.min() or not validation.max() < test.min():
+        raise ValueError("Chronological windows overlap or contain shared boundary timestamps.")
+
+
 def save_locked_splits(
     config: dict[str, Any], output_path: Path, force: bool = False
 ) -> tuple[pd.DataFrame, Path]:
-    new_frame = create_stratified_split_frame(config)
+    strategy = config["split"]["strategy"]
+    if strategy == "chronological":
+        dataset = load_secom(config)
+        frame = pd.DataFrame({
+            "row_id": dataset.features.index, "raw_label": dataset.raw_labels.to_numpy(),
+            "is_fail": dataset.targets.to_numpy(),
+            "timestamp": dataset.timestamps.dt.strftime("%Y-%m-%dT%H:%M:%S").to_numpy(),
+        })
+        new_frame = chronological_split_frame(frame, config["split"]["train_fraction"],
+                                              config["split"]["validation_fraction"])
+    elif strategy == "stratified":
+        new_frame = create_stratified_split_frame(config)
+    else:
+        raise ValueError(f"Unknown split strategy: {strategy}")
     rendered = new_frame.to_csv(index=False, lineterminator="\n")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -160,6 +206,8 @@ def load_locked_splits(config: dict[str, Any]) -> pd.DataFrame:
         )
     frame = pd.read_csv(split_path)
     validate_split_frame(frame, expected_rows=len(frame))
+    if config["split"]["strategy"] == "chronological":
+        validate_chronology(frame)
     return frame
 
 
